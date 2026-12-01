@@ -1,0 +1,42 @@
+/* [level, no, pattern, English, Bengali, example chunks (word:ROLE), example EN, example BN]
+   Furigana: 漢字{かんじ}. Roles: T topic, S subject, O object, P place, M time, V verb, A adjective, N noun, X particle/other, Q question */
+const GR3=[
+["N3",1,"～ことにする / ～ことになる","～ことにする = I decide to. ～ことになる = it has been decided (by circumstances).","～ことにする = আমি ঠিক করলাম। ～ことになる = (পরিস্থিতিতে) ঠিক হয়েছে।","毎日{まいにち}:M 走{はし}る:V ことに:X しました:V","I decided to run every day.","আমি প্রতিদিন দৌড়াব ঠিক করেছি।"],
+["N3",2,"～わけだ","'So that is why / no wonder': you realize the reason behind something.","'তাই তো / আশ্চর্য নয়': কোনো কিছুর কারণ বুঝতে পারলে ব্যবহৃত হয়।","日本語{にほんご}が:S 上手{じょうず}な:A わけ:X だ:V","No wonder his Japanese is good.","তাই তার জাপানি এত ভালো!"],
+["N3",3,"～わけではない","It does not mean that...; not necessarily.","এমন নয় যে...; অবশ্যই নয়।","嫌{きら}いな:A わけでは:X ない:V","It is not that I dislike it.","এমন নয় যে আমি এটা অপছন্দ করি।"],
+["N3",4,"～ばかり","て-form + ばかり = does nothing but. た-form + ばかり = just did.","て-রূপ + ばかり = শুধু ... করে। た-রূপ + ばかり = এইমাত্র করেছি।","彼{かれ}は:T 寝{ね}て:V ばかり:X いる:V","He does nothing but sleep.","সে শুধু ঘুমায়।"],
+["N3",5,"～によって","Depends on / by means of / by (an agent).","নির্ভর করে / দ্বারা / কর্তা হিসেবে।","国{くに}に:X よって:X 文化{ぶんか}が:S 違{ちが}います:V","Culture differs by country.","দেশভেদে সংস্কৃতি আলাদা।"],
+["N3",6,"～に違{ちが}いない","Must be (strong certainty, from reasoning).","নিশ্চয়ই (যুক্তি থেকে দৃঢ় বিশ্বাস)।","あの:X 人{ひと}は:T 先生{せんせい}に:X 違{ちが}いない:V","That person must be a teacher.","উনি নিশ্চয়ই শিক্ষক।"],
+["N3",7,"～としても","Even if we assume...","ধরে নিলেও...","失敗{しっぱい}した:V としても:X やって:V みます:V","Even if I fail, I will try.","ব্যর্থ হলেও আমি চেষ্টা করব।"],
+["N3",8,"～ざるを得{え}ない","Cannot help but do; have no choice (formal).","না করে উপায় নেই (আনুষ্ঠানিক)।","行{い}かざる:V を:X 得{え}ない:V","I have no choice but to go.","আমাকে যেতেই হবে।"],
+["N3",9,"～ことはない","There is no need to.","দরকার নেই।","心配{しんぱい}する:V ことは:X ない:V","There is no need to worry.","চিন্তার কিছু নেই।"],
+["N3",10,"～ようにする","Make an effort to do / make sure to.","করার চেষ্টা করা / নিশ্চিত করা।","毎日{まいにち}:M 野菜{やさい}を:O 食{た}べる:V ように:X して:V います:V","I try to eat vegetables every day.","আমি প্রতিদিন সবজি খাওয়ার চেষ্টা করি।"],
+["N3",11,"～らしい","Seems / I hear that. Also 'typical of': 男{おとこ}らしい = manly.","মনে হয় / শুনেছি। আবার 'স্বভাবসুলভ': 男らしい = পুরুষোচিত।","彼{かれ}は:T 学生{がくせい}:N らしい:V","He seems to be a student.","শুনে মনে হয় সে ছাত্র।"],
+["N3",12,"～っぽい","Noun or stem + っぽい = -ish; tends to be.","বিশেষ্য বা মূল + っぽい = ...-সুলভ; ... প্রবণ।","彼女{かのじょ}は:T 子供{こども}っぽい:A","She is childish.","সে ছেলেমানুষি স্বভাবের।"],
+["N3",13,"～がち","Tends to (usually something undesirable).","প্রবণতা আছে (সাধারণত অপছন্দের কিছু)।","冬{ふゆ}は:T 風邪{かぜ}を:O ひき:V がち:X です:V","People tend to catch colds in winter.","শীতে সর্দি-কাশি হওয়ার প্রবণতা থাকে।"],
+["N3",14,"～気味{ぎみ}","Slightly / a touch of (feeling or condition).","সামান্য / একটু ভাব।","少{すこ}し:X 風邪{かぜ}ぎみ:A です:V","I have a bit of a cold.","আমার একটু সর্দির ভাব আছে।"],
+["N3",15,"～ついでに","While doing one thing, also do another.","একটা কাজ করতে গিয়ে সুযোগে আরেকটা করা।","買{か}い物{もの}の:X ついでに:X 郵便局{ゆうびんきょく}へ:P 行{い}った:V","While shopping, I also went to the post office.","কেনাকাটার সুযোগে ডাকঘরেও গেলাম।"],
+["N3",16,"～うちに","While the condition lasts (before it changes).","অবস্থা বদলানোর আগেই।","若{わか}い:A うちに:X 旅行{りょこう}したい:V","I want to travel while I am young.","তরুণ থাকতেই ভ্রমণ করতে চাই।"],
+["N3",17,"～間{あいだ}に","During a period (something happens within it).","কোনো সময়ের মধ্যে (কিছু ঘটে)।","寝{ね}ている:V 間{あいだ}に:X 雨{あめ}が:S 降{ふ}った:V","It rained while I was asleep.","আমি ঘুমানোর সময় বৃষ্টি হয়েছে।"],
+["N3",18,"～ほど / ～くらい","To the extent of; as much as.","এতটা যে...; ততটা।","死{し}ぬ:V ほど:X 疲{つか}れた:V","I am dead tired.","আমি মরার মতো ক্লান্ত।"],
+["N3",19,"～ば～ほど","The more... the more...","যত... তত...।","練習{れんしゅう}すれば:V する:V ほど:X 上手{じょうず}に:A なる:V","The more you practice, the better you get.","যত অনুশীলন করবে তত ভালো হবে।"],
+["N3",20,"～はずがない","There is no way that...","... হওয়ার কোনো সম্ভাবনাই নেই।","彼{かれ}が:S 来{く}る:V はずが:X ない:V","There is no way he will come.","সে আসার কোনো সম্ভাবনাই নেই।"],
+["N3",21,"～べきだ","Should (a strong duty or moral).","উচিত (দায়িত্ব বা নৈতিকতা)।","約束{やくそく}は:T 守{まも}る:V べきだ:V","You should keep promises.","প্রতিশ্রুতি রাখা উচিত।"],
+["N3",22,"～わけにはいかない","Cannot (because of circumstances or duty).","পরিস্থিতির কারণে করা সম্ভব নয়।","今日{きょう}は:M 休{やす}む:V わけには:X いきません:V","I cannot take a day off today.","আজ ছুটি নেওয়া সম্ভব নয়।"],
+["N3",23,"～しかない","Nothing to do but; the only option is.","করা ছাড়া উপায় নেই।","やる:V しか:X ない:V","There is nothing to do but do it.","করা ছাড়া উপায় নেই।"],
+["N3",24,"～に対{たい}して","Toward / against / in contrast to.","প্রতি / বিপরীতে।","目上{めうえ}の:X 人{ひと}に:X 対{たい}して:X 敬語{けいご}を:O 使{つか}う:V","Toward superiors, we use keigo.","বয়োজ্যেষ্ঠদের প্রতি কেইগো ব্যবহার করি।"],
+["N3",25,"～について","About / concerning.","সম্পর্কে।","日本{にほん}の:X 文化{ぶんか}に:X ついて:X 調{しら}べます:V","I research Japanese culture.","আমি জাপানি সংস্কৃতি সম্পর্কে খোঁজ করি।"],
+["N3",26,"～にとって","For / from the viewpoint of someone.","কারো কাছে / দৃষ্টিতে।","私{わたし}に:X とって:X 家族{かぞく}は:T 大切{たいせつ}です:V","Family is important to me.","আমার কাছে পরিবার গুরুত্বপূর্ণ।"],
+["N3",27,"～として","As (a role or qualification).","হিসেবে (ভূমিকা বা পরিচয়)।","留学生{りゅうがくせい}として:X 日本{にほん}へ:P 来{き}ました:V","I came to Japan as an exchange student.","আমি বিনিময় ছাত্র হিসেবে জাপানে এসেছি।"],
+["N3",28,"～に比{くら}べて","Compared to.","তুলনায়।","去年{きょねん}に:M 比{くら}べて:X 今年{ことし}は:T 暑{あつ}い:A","This year is hotter than last year.","গত বছরের তুলনায় এ বছর গরম বেশি।"],
+["N3",29,"～おかげで / ～せいで","おかげで = thanks to (good result). せいで = because of (bad result).","おかげで = ধন্যবাদে (ভালো ফল)। せいで = দোষে (খারাপ ফল)।","先生{せんせい}の:X おかげで:X 合格{ごうかく}できた:V","Thanks to my teacher, I passed.","শিক্ষকের কারণে আমি পাস করেছি।"],
+["N3",30,"～てたまらない","Unbearably; cannot stand it.","অসহ্যরকম; সহ্য করা যায় না।","眠{ねむ}くて:A たまらない:V","I am unbearably sleepy.","আমার অসহ্য ঘুম পাচ্ছে।"],
+["N3",31,"～かねない","Might (end up doing something bad).","(খারাপ কিছু) ঘটার আশঙ্কা আছে।","この:X 道{みち}は:T 事故{じこ}に:X なり:V かねない:V","This road could lead to accidents.","এই রাস্তায় দুর্ঘটনা ঘটতে পারে।"],
+["N3",32,"～させられる (causative-passive)","Be made to do something (against your will).","জোর করে কিছু করানো হওয়া (ইচ্ছার বিরুদ্ধে)।","母{はは}に:X 野菜{やさい}を:O 食{た}べさせられた:V","I was made to eat vegetables by my mother.","মা আমাকে জোর করে সবজি খাইয়েছেন।"],
+["N3",33,"～以上{いじょう}","Since / now that (a decision or fact stands).","যখন... তখন (সিদ্ধান্ত বা বাস্তবতার কারণে)।","やる:V 以上{いじょう}:X 最後{さいご}まで:M 頑張{がんば}る:V","Since I am doing it, I will try hard to the end.","যখন করছিই, শেষ পর্যন্ত চেষ্টা করব।"],
+["N3",34,"～つつある","Is in the process of (gradual change).","ধীরে ধীরে ঘটছে।","世界{せかい}は:T 変{か}わり:V つつ:X ある:V","The world is gradually changing.","পৃথিবী ধীরে ধীরে বদলাচ্ছে।"],
+["N3",35,"～ずに","Without doing (same as ないで).","না করে (ないで-র মতো)।","朝{あさ}ご飯{はん}を:O 食{た}べずに:V 出{で}かけた:V","I left without eating breakfast.","আমি সকালের খাবার না খেয়েই বেরিয়ে গেছি।"],
+["N3",36,"～に関{かん}して","Regarding / with respect to.","সম্পর্কে / বিষয়ে।","環境{かんきょう}に:X 関{かん}して:X 意見{いけん}を:O 述{の}べる:V","I state my opinion regarding the environment.","পরিবেশ বিষয়ে আমি মতামত দিই।"]
+];
+const ROLE={T:["topic (は)","বিষয় (は)","t"],S:["subject (が)","কর্তা (が)","t"],O:["object (を)","কর্ম (を)","o"],P:["place","স্থান","l"],M:["time","সময়","l"],V:["verb","ক্রিয়া","v"],A:["adjective","বিশেষণ","v"],N:["noun","বিশেষ্য","x"],X:["particle / word","অব্যয় / শব্দ","x"],Q:["question word","প্রশ্ন-শব্দ","x"]};
+const GR=[...GR5,...GR4,...GR3];
