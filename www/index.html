@@ -11,7 +11,7 @@ body{background:var(--bg);color:var(--tx);font:15px/1.45 Inter,system-ui,-apple-
 #app{height:100%;display:flex;flex-direction:column}
 #main{flex:1;overflow-y:auto;padding:16px 16px 24px}
 nav{display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:0;color:var(--mut);padding:12px 0;font:600 12px Inter,sans-serif}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:12px 0;font:600 11px Inter,sans-serif}
 nav button.on{color:var(--ac)}
 h1{font-size:22px;margin:0 0 12px}h2{font-size:17px;margin:20px 0 10px}
 .card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px}
@@ -42,11 +42,15 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 @media(prefers-reduced-motion:reduce){#sheet{transition:none}}
 .kb{min-width:0;text-align:center;padding:10px 0}.kb b{font-size:28px;font-weight:400;margin:0}.kin{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-size:15px;margin-bottom:10px}
 #toast{position:fixed;left:16px;right:16px;bottom:90px;background:#2a2e38;color:#F4F4F6;padding:12px 14px;border-radius:12px;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none}.x{background:#2a2e38;border:1px solid var(--mut)}ruby rt{color:var(--mut)}
+.qg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.tile{background:var(--card);border-radius:14px;border:0;color:var(--tx);text-align:center;padding:12px 6px;font:inherit;display:flex;flex-direction:column;gap:2px;align-items:center}
 </style></head><body>
 <div id="app"><div id="main"></div>
-<nav><button data-t="home">Home</button><button data-t="kana">Kana</button><button data-t="vocab">Vocab</button><button data-t="learn">Learn</button><button data-t="immerse">Immerse</button><button data-t="profile">Profile</button></nav></div>
+<nav><button data-t="home">Home</button><button data-t="kana">Kana</button><button data-t="kanji">Kanji</button><button data-t="vocab">Vocab</button><button data-t="learn">Learn</button><button data-t="immerse">Immerse</button><button data-t="profile">Profile</button></nav></div>
 <div id="sheet"></div>
 <script src="vocab.js"></script>
+<script src="kanji.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
 <script src="g5.js"></script>
 <script src="g4.js"></script>
 <script src="grammar.js"></script>
@@ -90,7 +94,7 @@ toast(bn?'এই বিল্ডে ভয়েস নেই':'Voice is not ava
 async function ttsTest(){const o=[];o.push('Native voice: '+(window.KaizenTTS?KaizenTTS.status():'NOT in this build'));const P=ttsPlugin();o.push('Capacitor plugin: '+(P?'found':'missing'));o.push('Browser speech: '+(typeof speechSynthesis!=='undefined'?'yes':'no'));
 if(window.KaizenTTS)KaizenTTS.speak('こんにちは',1);alert(o.join('\n'))}
 const sheet=h=>{SH.innerHTML=h;SH.classList.add('open')},close=()=>SH.classList.remove('open');
-function go(t){tab=t;close();document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t==t);b.textContent=tr(b.dataset.t)});({home,learn,immerse,profile,review,kana,vocab})[t]()}
+function go(t){tab=t;close();document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.t==t);b.textContent=tr(b.dataset.t)});({home,learn,immerse,profile,review,kana,vocab,kanji})[t]()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 
 function home(){const d=due().length,pct=Math.min(100,S.xp%100);
@@ -99,12 +103,12 @@ M.innerHTML=`<div class="row sp" style="margin-bottom:16px"><img src="logo.png" 
 <div class="mut">JLPT N5 target</div><div class="bar" style="margin:6px 0 18px"><i style="width:${Math.round(S.done/CARDS.length*100)%101}%"></i></div>
 <div class="card"><div class="mut">Today</div><div style="font-size:26px;font-weight:700;margin:4px 0 14px">${d?d+' '+tr('due'):tr('caught')}</div>
 <button class="btn" id="go">${d?tr('cont')+' – '+d:tr('again')}</button></div>
-<h2>${tr('mods')}</h2><div class="car">
+<h2>${tr('quick')}</h2><div class="qg">${QA.map((q,i)=>`<button class="tile" data-q="${i}"><b style="font-size:22px">${q[0]}</b><span class="mut" style="font-size:12px">${lang=='bn'?q[2]:q[1]}</span></button>`).join('')}</div><h2>${tr('mods')}</h2><div class="car">
 <button class="mod" data-m="s"><b>Quick Kanji</b><span class="mut">Trace and check strokes</span></button>
 <button class="mod" data-m="g"><b>Grammar Spotlight</b><span class="mut">Casual to keigo</span></button>
 <button class="mod" data-m="l"><b>Listening Drill</b><span class="mut">Hear a short story</span></button></div>`;
 $('#go').onclick=()=>{ri=0;shown=false;go('review')};
-M.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m=='l')go('immerse');else{seg=m=='s'?'stroke':'gram';go('learn')}})}
+M.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m=='l')go('immerse');else{seg=m=='s'?'stroke':'gram';go('learn')}});M.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>QA[b.dataset.q][3]())}
 
 function review(){const q=due();
 if(!q.length||ri>=q.length){M.innerHTML=`<div class="card" style="text-align:center;margin-top:60px"><div style="font-size:42px">✓</div><h1>Queue cleared</h1><p class="mut">Next cards return as their intervals expire.</p><button class="btn" id="h">Back to Home</button></div>`;$('#h').onclick=()=>go('home');return}
@@ -124,10 +128,11 @@ save();buzz();close();shown=false;if(r>0)ri++;review()})}
 function learn(){const T=[['stroke',tr('strokes')],['gram',tr('grammar')],['rad',tr('radicals')],['pitch',tr('pitch')]];M.innerHTML=`<div class="row sp"><h1>${tr('learn')}</h1><button class="tag" id="fg" style="border:0;color:var(--tx);padding:10px 14px">ふりがな ${fgOn?'ON':'OFF'}</button></div><div class="seg">${T.map(t=>`<button data-s="${t[0]}" class="${seg==t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="lb"></div>`;
 M.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{seg=b.dataset.s;learn()});$('#fg').onclick=()=>{fgOn=!fgOn;S.fg=fgOn;save();learn()};({stroke,gram,rad:radicals,pitch:pitchLab})[seg]()}
 
-function stroke(){const c=CARDS[ci];strokes=[];
-$('#lb').innerHTML=`<div class="card"><div class="row sp"><div><ruby class="jp" style="font-size:34px">${c.k}<rt style="font-size:12px">${fgOn?c.rd:''}</rt></ruby> <span class="mut">${c.m}</span></div><span class="tag">${c.st} strokes</span></div><span class="tag">${c.rad}</span></div>
+function stroke(){const c=KL[ci];strokes=[];
+$('#lb').innerHTML=`<div class="car" id="kpk" style="margin-bottom:10px">${KL.map((x,i)=>`<button class="tag jp" data-i="${i}" style="border:0;color:var(--tx);font-size:20px;padding:8px 12px;${i==ci?'background:var(--ac)':''}">${x.k}</button>`).join('')}</div><div class="card"><div class="row sp"><div><ruby class="jp" style="font-size:34px">${c.k}<rt style="font-size:12px">${fgOn?c.rd:''}</rt></ruby> <span class="mut">${c.m}</span></div><span class="tag">${c.st} strokes</span></div><span class="tag">${c.on||'-'}</span><span class="tag">${c.kun||'-'}</span></div>
 <canvas id="cv" width="600" height="600"></canvas><p class="mut" id="msg" style="min-height:22px">Trace the faint guide with your finger or stylus.</p>
 <div class="row"><button class="btn ghost" id="cl">Clear</button><button class="btn" id="ck">Check</button><button class="btn ghost" id="nx">Next</button></div>`;
+$('#kpk').querySelectorAll('button').forEach(b=>b.onclick=()=>{ci=+b.dataset.i;stroke()});const sb=$('#kpk').children[ci];if(sb)sb.scrollIntoView({inline:'center',block:'nearest'});
 const cv=$('#cv'),x=cv.getContext('2d');
 const draw=()=>{x.clearRect(0,0,600,600);x.strokeStyle='#2a2e38';x.lineWidth=2;x.setLineDash([8,8]);x.strokeRect(1,1,598,598);x.beginPath();x.moveTo(300,0);x.lineTo(300,600);x.moveTo(0,300);x.lineTo(600,300);x.stroke();x.setLineDash([]);
 x.fillStyle='#ffffff18';x.font='480px "Klee One","Noto Serif CJK JP",serif';x.textAlign='center';x.textBaseline='middle';x.fillText(c.k.length>1?c.k[0]:c.k,300,320);
@@ -137,7 +142,7 @@ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cur=[pt(e)];strokes.push(
 cv.onpointermove=e=>{if(cur){cur.push(pt(e));draw()}};cv.onpointerup=()=>{if(cur&&cur.length>2)buzz();cur=null;draw()};
 const need=c.k.length>1?4:c.st;
 $('#cl').onclick=()=>{strokes=[];draw();$('#msg').textContent=''};
-$('#nx').onclick=()=>{ci=(ci+1)%CARDS.length;stroke()};
+$('#nx').onclick=()=>{ci=(ci+1)%KL.length;stroke()};
 $('#ck').onclick=()=>{const n=strokes.length,m=$('#msg');const cov=coverage(c,strokes);if(n==need&&cov>.45){m.textContent='Stroke count and shape look right ✓ ('+Math.round(cov*100)+'% match)';m.style.color='var(--ok)';buzz();S.xp+=2;save()}else{m.textContent=n!=need?`You drew ${n} strokes; this character uses ${need}.`:`Stroke count is right, but the shape matches only ${Math.round(cov*100)}%. Trace closer to the guide.`;m.style.color='var(--ac)'}}}
 
 function reg(){const r=REG[rg],bl=[['私{わたし}は','t'],['店{みせ}で','l'],['寿司{すし}を','o'],[r.v,'v']];
@@ -146,18 +151,6 @@ $('#gb').innerHTML=`<div class="card"><div class="mut">“I eat sushi at the sho
 <div class="card"><div class="row sp"><b>${r.n}</b><span class="mut">${r.tip}</span></div><input type="range" min="0" max="2" value="${rg}" id="rs"><div class="row sp mut"><span>Casual</span><span>Polite</span><span>Keigo</span></div></div>
 <div class="card"><b>Rule: ${r.n}</b><p class="mut">The particles stay the same. Only the verb changes: ${REG.map(x=>rb(x.v)).join(' → ')}. A common mistake is using ${rb(REG[0].v)} with a client.</p></div>`;
 $('#rs').oninput=e=>{rg=+e.target.value;reg()}}
-
-function reader(){const M=$('#ib');const mode=['Off','Hard words','All'][fm];
-M.innerHTML=`<div class="card row sp" style="position:sticky;top:-16px;z-index:2"><button class="btn" style="width:auto;padding:10px 18px" id="pl">▶ Play</button>
-<div class="row">${[.75,1,1.25].map(s=>`<button class="tag" data-s="${s}" style="border:0;color:var(--tx);${rate==s?'background:var(--ac)':''}">${s}x</button>`).join('')}</div></div>
-<div class="row sp mut"><span>Furigana: ${mode}</span></div><input type="range" min="0" max="2" value="${fm}" id="fs">
-<div class="card jp read">${TXT.map((w,i)=>w[1]?`<span class="w" data-i="${i}"><ruby>${w[0]}<rt style="font-size:11px;${fm==0||(fm==1&&w[3]>3)?'visibility:hidden':''}">${w[1]}</rt></ruby></span>`:w[0]).join('')}</div>
-<p class="mut">Tap a word for its definition.</p>`;
-$('#fs').oninput=e=>{fm=+e.target.value;reader()};
-$('#pl').onclick=()=>say(TXT.map(w=>w[1]||w[0]).join(''));
-M.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{rate=+b.dataset.s;reader()});
-M.querySelectorAll('.w').forEach(el=>el.onclick=()=>{const w=TXT[el.dataset.i];sheet(`<div class="jp" style="font-size:30px">${w[0]}</div><div class="mut">${w[1]}</div><div style="font-size:18px;margin:6px 0 14px">${w[2]}</div>
-<button class="btn" id="ad">+ Add to SRS Deck</button>`);$('#ad').onclick=()=>{const id=100+(+el.dataset.i);if(!CARDS.find(c=>c.id==id))CARDS.push({id,k:w[0],rd:w[1],m:w[2],st:w[0].length*5,rad:'-',pa:'-',ex:[w[0],w[2]]});buzz();close()}})}
 
 function profile(){M.innerHTML=`<h1>${tr('profile')}</h1><div class="card"><div class="row sp"><span>Streak</span><b>${S.streak} days</b></div></div><div class="card"><div class="row sp"><span>XP</span><b>${S.xp}</b></div></div>
 <div class="card"><div class="row sp"><span>Cards mastered</span><b style="color:var(--ok)">${S.done} / ${CARDS.length}</b></div></div>
@@ -171,30 +164,12 @@ a.font='240px "Klee One","Noto Serif CJK JP",serif';a.textAlign='center';a.textB
 b.lineWidth=22;b.lineCap=b.lineJoin='round';st.forEach(q=>{b.beginPath();q.forEach((p,j)=>j?b.lineTo(p[0]/2,p[1]/2):b.moveTo(p[0]/2,p[1]/2));b.stroke()});
 const G=a.getImageData(0,0,300,300).data,I=b.getImageData(0,0,300,300).data;let n=0,h=0;for(let k=3;k<G.length;k+=4)if(G[k]>128){n++;if(I[k]>0)h++}return n?h/n:0}
 
-const RD=[{k:'学',p:['冖 roof','子 child'],j:'学校 がっこう',n:'A child under a roof: school.'},{k:'休',p:['亻 person','木 tree'],j:'休み やすみ',n:'A person leaning on a tree: rest.'},
-{k:'明',p:['日 sun','月 moon'],j:'明日 あした',n:'Sun and moon together: bright.'},{k:'森',p:['木 tree','木 tree','木 tree'],j:'森林 しんりん',n:'Three trees: forest.'},
-{k:'好',p:['女 woman','子 child'],j:'大好き だいすき',n:'Woman and child: fondness.'},{k:'語',p:['言 speech','吾 sound: go'],j:'日本語 にほんご',n:'The phonetic part 吾 (go) is shared with 悟 (go).'}];
-function radicals(){$('#lb').innerHTML=RD.map((r,i)=>`<div class="card"><div class="row"><ruby class="jp" style="font-size:54px">${r.k}<rt style="font-size:13px">${fgOn?RDR[r.k]:''}</rt></ruby><div style="flex:1"><div class="mut">Tap a part to unlock its compound</div>${r.p.map(x=>`<button class="tag" data-i="${i}" style="border:1px solid var(--ok);color:var(--tx);background:none;padding:8px 12px">${x}</button>`).join('')}</div></div></div>`).join('');
-$('#lb').querySelectorAll('.tag').forEach(b=>b.onclick=()=>{const r=RD[b.dataset.i],j=r.j.split(' ');sheet(`<ruby class="jp" style="font-size:34px">${r.k}<rt style="font-size:13px">${fgOn?RDR[r.k]:''}</rt></ruby><p>${r.n}</p><div class="card jp" style="font-size:26px"><ruby>${j[0]}<rt style="font-size:12px">${fgOn?j[1]:''}</rt></ruby></div><button class="btn" id="ad">+ Add compound to SRS</button>`);
-$('#ad').onclick=()=>{const id=200+(+b.dataset.i);if(!CARDS.find(c=>c.id==id))CARDS.push({id,k:j[0],rd:j[1],m:'compound with '+r.k,st:j[0].length*6,rad:r.p.join(' + '),pa:'-',ex:[j[0],r.n]});buzz();close()}})}
-
-const PW=[['みず','水','water',0],['ひ','火','fire',1],['やま','山','mountain',2],['はし','橋','bridge',2],['はし','箸','chopsticks',1],['はし','端','edge',0]];
-function pitchSvg(w){const m=[...w[0]],n=w[3],H=i=>n==0?i>=1:n==1?i==0:(i>=1&&i<n),pts=[];
+function pitchSvg(w){const m=mo(w[0]),n=w[3],H=i=>n==0?i>=1:n==1?i==0:(i>=1&&i<n),pts=[];
 for(let i=0;i<=m.length;i++)pts.push([22+i*44,H(i)?12:38]);
 return `<svg viewBox="0 0 ${(m.length+1)*44} 70" width="${(m.length+1)*44}"><polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="3"/>${pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="${i==m.length?'#1A1D24':'#E63946'}" stroke="#E63946" stroke-width="2"/>`).join('')}${m.map((c,i)=>`<text x="${22+i*44}" y="64" fill="#F4F4F6" font-size="16" text-anchor="middle">${c}</text>`).join('')}</svg>`}
-function pitchLab(){const names=['heiban','atamadaka','nakadaka','odaka'];
-$('#lb').innerHTML=PW.map((w,i)=>`<div class="card row sp"><div>${pitchSvg(w)}<div class="mut">${w[1]} ${w[2]} · [${w[3]}] ${w[3]==0?names[0]:w[3]==1?names[1]:w[3]==[...w[0]].length?names[3]:names[2]}</div></div><button class="tag" data-i="${i}" style="border:0;color:var(--tx);padding:12px">▶</button></div>`).join('')+
-`<div class="card"><b>Compare your voice</b><p class="mut">Play the native voice, record yourself, then listen back and compare the rise and fall.</p><div class="row"><button class="btn ghost" id="rc">● Record</button><button class="btn ghost" id="pn">▶ Native</button></div><audio id="au" controls style="width:100%;margin-top:12px;display:none"></audio></div>`;
-$('#lb').querySelectorAll('.tag').forEach(b=>b.onclick=()=>say(PW[b.dataset.i][0]));$('#pn').onclick=()=>say('はし');
-let rec,ch,on=0;$('#rc').onclick=async()=>{try{if(!on){const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);ch=[];rec.ondataavailable=e=>ch.push(e.data);
-rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const a=$('#au');a.src=URL.createObjectURL(new Blob(ch));a.style.display='block';a.play()};rec.start();on=1;$('#rc').textContent='■ Stop'}else{rec.stop();on=0;$('#rc').textContent='● Record'}}catch(e){alert('Microphone permission is needed to record.')}}}
-
 function immerse(){M.innerHTML=`<h1>${tr('immerse')}</h1><div class="seg">${[['read','Reader'],['rp','Roleplay'],['ex','Exam']].map(t=>`<button data-s="${t[0]}" class="${iseg==t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="ib"></div>`;
 M.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{iseg=b.dataset.s;immerse()});({read:reader,rp:roleplay,ex:exam})[iseg]()}
 
-const RP=[{n:'Konbini checkout',s:[{n:'いらっしゃいませ。袋は要りますか？',e:'Welcome. Do you need a bag?',o:[['はい、お願いします。',1,'Polite and natural.'],['袋、いる。',0,'Too casual for a clerk. Use お願いします.']]},{n:'温めますか？',e:'Shall I heat it?',o:[['はい、温めてください。',1,'Correct request with てください.'],['はい、温める。',0,'Plain form is too casual. Use 温めてください.']]}]},
-{n:'Train station ticket counter',s:[{n:'どちらまで行きますか？',e:'Where are you going?',o:[['東京まで一枚ください。',1,'Destination + まで + counter + ください.'],['東京、切符。',0,'Too fragmentary. Add まで and ください.']]},{n:'片道ですか、往復ですか？',e:'One way or round trip?',o:[['往復でお願いします。',1,'Polite choice using で.'],['往復をだ。',0,'Ungrammatical. Say 往復でお願いします.']]}]},
-{n:'Ward office registration',s:[{n:'ご用件は何ですか？',e:'How can I help you?',o:[['住所変更をしたいです。',1,'Clear and polite with たいです.'],['住所を変えろ。',0,'Command form. Never use it with staff.']]},{n:'身分証明書はお持ちですか？',e:'Do you have ID?',o:[['はい、在留カードがあります。',1,'Correct and specific.'],['いいえ、ない。',0,'Too casual. Say ありません.']]}]}];
 function roleplay(){const B=$('#ib');let sc,i,pts;
 const list=()=>{B.innerHTML=RP.map((r,k)=>`<button class="mod card" style="width:100%" data-k="${k}"><b>${r.n}</b><span class="mut">Voice and choices, with feedback on politeness</span></button>`).join('');B.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{sc=RP[b.dataset.k];i=0;pts=0;step()})};
 const step=()=>{if(i>=sc.s.length){S.xp+=pts*5;save();B.innerHTML=`<div class="card"><h2>Scenario done: ${pts}/${sc.s.length} natural</h2><button class="btn" id="b">More scenarios</button></div>`;$('#b').onclick=list;return}
@@ -271,12 +246,12 @@ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cur=[pt(e)];st.push(cur)}
 $('#bk').onclick=kana;$('#cl').onclick=()=>{st=[];dr();$('#msg').textContent=''};$('#nx').onclick=()=>kwrite((i+1)%B.length);
 $('#ck').onclick=()=>{const n=st.length,cov=coverage({k:ch},st),m=$('#msg');if(n==need&&cov>.45){m.textContent='Correct stroke count and shape ✓ ('+Math.round(cov*100)+'% match)';m.style.color='var(--ok)';buzz();S.xp+=1;save()}else{m.textContent=n!=need?`You drew ${n} strokes; ${ch} uses ${need}.`:`Right count, but the shape matches only ${Math.round(cov*100)}%. Trace closer.`;m.style.color='var(--ac)'}}}
 let lang=S.lang||'en',fgOn=S.fg!==false,gl='N5',gn=null;
-const TT={en:{home:'Home',kana:'Kana',vocab:'Vocab',learn:'Learn',immerse:'Immerse',profile:'Profile',due:'cards due',caught:'All caught up',cont:'Continue Review',again:'Review again',mods:'5-minute modules',strokes:'Strokes',grammar:'Grammar',radicals:'Radicals',pitch:'Pitch',reg:'Register',how:'How the sentence works',play:'Play',order:'Japanese order: topic → details → verb at the end.',back:'Back',lesson:'Lesson',point:'Point'},
-bn:{home:'হোম',kana:'কানা',vocab:'শব্দ',learn:'শিখুন',immerse:'অনুশীলন',profile:'প্রোফাইল',due:'কার্ড বাকি',caught:'সব শেষ!',cont:'রিভিউ চালিয়ে যান',again:'আবার রিভিউ',mods:'৫ মিনিটের মডিউল',strokes:'স্ট্রোক',grammar:'ব্যাকরণ',radicals:'র‍্যাডিক্যাল',pitch:'পিচ',reg:'ভদ্রতার স্তর',how:'বাক্য কীভাবে কাজ করে',play:'শুনুন',order:'জাপানি বাক্যের ক্রম: বিষয় → বিবরণ → ক্রিয়া শেষে।',back:'ফিরুন',lesson:'পাঠ',point:'পয়েন্ট'}};
+const TT={en:{home:'Home',kanji:'Kanji',quick:'Quick access',kana:'Kana',vocab:'Vocab',learn:'Learn',immerse:'Immerse',profile:'Profile',due:'cards due',caught:'All caught up',cont:'Continue Review',again:'Review again',mods:'5-minute modules',strokes:'Strokes',grammar:'Grammar',radicals:'Radicals',pitch:'Pitch',reg:'Register',how:'How the sentence works',play:'Play',order:'Japanese order: topic → details → verb at the end.',back:'Back',lesson:'Lesson',point:'Point'},
+bn:{home:'হোম',kanji:'কানজি',quick:'দ্রুত অ্যাক্সেস',kana:'কানা',vocab:'শব্দ',learn:'শিখুন',immerse:'অনুশীলন',profile:'প্রোফাইল',due:'কার্ড বাকি',caught:'সব শেষ!',cont:'রিভিউ চালিয়ে যান',again:'আবার রিভিউ',mods:'৫ মিনিটের মডিউল',strokes:'স্ট্রোক',grammar:'ব্যাকরণ',radicals:'র‍্যাডিক্যাল',pitch:'পিচ',reg:'ভদ্রতার স্তর',how:'বাক্য কীভাবে কাজ করে',play:'শুনুন',order:'জাপানি বাক্যের ক্রম: বিষয় → বিবরণ → ক্রিয়া শেষে।',back:'ফিরুন',lesson:'পাঠ',point:'পয়েন্ট'}};
 const tr=k=>(TT[lang]&&TT[lang][k])||TT.en[k]||k;
 const rb=x=>x.replace(/([一-龥々]+)\{([^}]+)\}/g,(m,k,y)=>fgOn?`<ruby>${k}<rt style="font-size:.5em">${y}</rt></ruby>`:k);
 const RDR={学:'がく',休:'やすむ',明:'あかるい',森:'もり',好:'すき',語:'ご'};
-function gram(){const L=['N5','N4','N3','Reg'];
+function gram(){const L=['N5','N4','Reg'];
 $('#lb').innerHTML=`<div class="seg">${L.map(x=>`<button data-l="${x}" class="${gl==x?'on':''}">${x=='Reg'?tr('reg'):x}</button>`).join('')}</div><div id="gb"></div>`;
 $('#lb').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{gl=b.dataset.l;gn=null;gram()});
 const B=$('#gb');if(gl=='Reg')return reg();
@@ -292,6 +267,56 @@ $('#gk').onclick=()=>{gn=null;gram()};if(ch)$('#gp').onclick=()=>say(plain)}
 const _cp=CARDS.push.bind(CARDS);
 (S.custom||[]).forEach(c=>_cp(c));
 CARDS.push=(...a)=>{a.forEach(c=>{if(c.id>=100){S.custom=S.custom||[];S.custom.push(c)}});save();return _cp(...a)};
+const mo=w=>w.match(/.[ゃゅょャュョ]?/g)||[];
+const parseK=(raw,lv)=>raw.trim().split('\n').map(l=>{const[k,m,on,kun,st]=l.split('|'),kn=kun=='-'?'':kun.replace(/\./g,'・'),o=on=='-'?'':on;return{k,m,on:o,kun:kn,st:+st,lv,rd:kn?kn.split('、')[0].replace(/・.*$/,''):o.split('、')[0]}});
+const K5L=parseK(K5,'N5'),s5=new Set(K5L.map(x=>x.k));
+const KL=[...K5L,...parseK(K4,'N4').filter(x=>!s5.has(x.k))];
+const RL=RAD_RAW.trim().split('\n').map(l=>l.split('|'));
+const PW=PITCH_RAW.trim().split('\n').map(l=>{const a=l.split('|');return[a[0],a[1],a[2],+a[3]]});
+const PASS=PASS_RAW.trim().split('\n').map(l=>{const[t,tb,x,e,b]=l.split('|');return{t,tb,x,e,b}});
+const RP=[];RP_RAW.split('\n').forEach(l=>{if(l[0]=='#')RP.push({n:l.slice(1),s:[]});else{const a=l.split('|');RP[RP.length-1].s.push({n:a[0],e:a[1],o:[[a[2],1,a[3]],[a[4],0,a[5]]]})}});
+const kinfo=x=>`<div class="row"><span class="jp" style="font-size:64px">${x.k}</span><div><b>${x.m}</b><div class="mut">音 ${x.on||'—'}</div><div class="mut">訓 ${x.kun||'—'}</div><div class="mut">${x.st} strokes · ${x.lv}</div></div></div><button class="btn" id="kp" style="margin-top:14px">▶ ${tr('play')}</button>`;
+
+let kv=0;const KV=[['N5 · 1','N5',0],['N5 · 2','N5',1],['N4 · 1','N4',0],['N4 · 2','N4',1]];
+function kanji(){const[,lv,half]=KV[kv],all=KL.filter(x=>x.lv==lv),h=Math.ceil(all.length/2),L=half?all.slice(h):all.slice(0,h);let q='';
+M.innerHTML=`<div class="row sp"><h1>${tr('kanji')}</h1><button class="tag" id="fg2" style="border:0;color:var(--tx);padding:10px 14px">ふりがな ${fgOn?'ON':'OFF'}</button></div><div class="seg">${KV.map((x,i)=>`<button data-v="${i}" class="${kv==i?'on':''}">${x[0]}</button>`).join('')}</div><input class="kin" id="kq" placeholder="Search kanji, meaning or reading"><div class="mut" style="margin-bottom:8px" id="kc"></div><div id="kl"></div>`;
+const draw=()=>{const F=L.filter(x=>!q||(x.k+x.m+x.on+x.kun).toLowerCase().includes(q.toLowerCase()));$('#kc').textContent=F.length+' kanji';
+$('#kl').innerHTML=F.map((x,i)=>{const ws=VW.filter(v=>v.w.includes(x.k)).slice(0,3);return`<div class="card"><div class="row"><span class="jp" style="font-size:52px;min-width:64px;text-align:center">${x.k}</span><div style="flex:1"><b>${x.m}</b><div class="mut">音 On: <span class="jp" style="color:var(--tx)">${x.on||'—'}</span></div><div class="mut">訓 Kun: <span class="jp" style="color:var(--tx)">${x.kun||'—'}</span></div><div class="mut">${x.st} strokes</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="tag" data-p="${i}" style="border:0;color:var(--tx);padding:10px">▶</button><button class="tag" data-a="${i}" style="border:0;color:var(--tx);padding:10px">+SRS</button></div></div>${ws.length?`<div class="jp" style="margin-top:8px;font-size:18px">${ws.map(v=>`<ruby>${v.w}<rt style="font-size:10px">${fgOn?v.r:''}</rt></ruby> <span class="mut" style="font-family:Inter,sans-serif;font-size:12px">${v.m}</span>`).join(' · ')}</div>`:''}</div>`}).join('');
+$('#kl').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>say(F[b.dataset.p].rd));
+$('#kl').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const x=F[b.dataset.a],id=3000+KL.indexOf(x);if(!CARDS.find(c=>c.id==id))CARDS.push({id,k:x.k,rd:x.rd,m:x.m,st:x.st,rad:'-',pa:'-',ex:[x.k,x.m]});b.textContent='✓';buzz()})};
+M.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{kv=+b.dataset.v;kanji()});
+$('#fg2').onclick=()=>{fgOn=!fgOn;S.fg=fgOn;save();kanji()};$('#kq').oninput=e=>{q=e.target.value;draw()};draw()}
+
+function radicals(){let q='';$('#lb').innerHTML=`<input class="kin" id="rq" placeholder="Search radical, name or meaning"><div class="mut" style="margin-bottom:8px">${RL.length} radicals · tap an example kanji</div><div id="rl"></div>`;
+const draw=()=>{const L=RL.filter(r=>!q||(r[0]+r[1]+r[2]+r[3]).toLowerCase().includes(q.toLowerCase()));
+$('#rl').innerHTML=L.map(r=>`<div class="card"><div class="row"><ruby class="jp" style="font-size:46px;min-width:60px;text-align:center">${r[0]}<rt style="font-size:11px">${fgOn?r[2]:''}</rt></ruby><div style="flex:1"><b>${r[1]}</b><div class="jp" style="margin-top:6px">${r[3].split(' ').map(k=>`<button class="tag" data-k="${k}" style="border:0;color:var(--tx);font-size:20px;padding:6px 10px">${k}</button>`).join('')}</div></div></div></div>`).join('');
+$('#rl').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const x=KL.find(z=>z.k==b.dataset.k);if(!x){sheet(`<span class="jp" style="font-size:56px">${b.dataset.k}</span>`);return}sheet(kinfo(x));$('#kp').onclick=()=>say(x.rd)})};
+$('#rq').oninput=e=>{q=e.target.value;draw()};draw()}
+
+let pq='',pl=40;
+function pitchLab(){const names=['heiban','atamadaka','nakadaka','odaka'];
+$('#lb').innerHTML=`<input class="kin" id="ps" placeholder="Search kana, kanji or English" value="${pq}"><div class="mut" style="margin-bottom:8px">${PW.length} words · tap ▶ to hear</div><div id="pw"></div><div class="card"><b>Compare your voice</b><p class="mut">Listen with ▶, record yourself, then compare the rise and fall.</p><button class="btn ghost" id="rc">● Record</button><audio id="au" controls style="width:100%;margin-top:12px;display:none"></audio></div>`;
+const draw=()=>{const L=PW.filter(w=>!pq||(w[0]+w[1]+w[2]).toLowerCase().includes(pq.toLowerCase()));
+$('#pw').innerHTML=L.slice(0,pl).map((w,i)=>`<div class="card row sp"><div>${pitchSvg(w)}<div class="mut">${w[1]} ${w[2]} · [${w[3]}] ${w[3]==0?names[0]:w[3]==1?names[1]:w[3]==mo(w[0]).length?names[3]:names[2]}</div></div><button class="tag" data-i="${i}" style="border:0;color:var(--tx);padding:12px">▶</button></div>`).join('')+(L.length>pl?`<button class="btn ghost" id="pm">Show more (${L.length-pl})</button>`:'');
+$('#pw').querySelectorAll('.tag').forEach(b=>b.onclick=()=>say(L[b.dataset.i][0]));const m=$('#pm');if(m)m.onclick=()=>{pl+=40;draw()}};
+$('#ps').oninput=e=>{pq=e.target.value;pl=40;draw()};draw();
+let rec,ch,on=0;$('#rc').onclick=async()=>{try{if(!on){const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);ch=[];rec.ondataavailable=e=>ch.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const a=$('#au');a.src=URL.createObjectURL(new Blob(ch));a.style.display='block';a.play()};rec.start();on=1;$('#rc').textContent='■ Stop'}else{rec.stop();on=0;$('#rc').textContent='● Record'}}catch(e){alert('Microphone permission is needed to record.')}}}
+
+let pi=0;const n5k=new Set(K5L.map(x=>x.k));
+function reader(){const M=$('#ib'),P=PASS[pi],mode=['Off','N4+ words','All'][fm];
+const html=P.x.replace(/([一-龥々]+)\{([^}]+)\}/g,(m,k,y)=>{const show=fm==2||(fm==1&&[...k].some(c=>!n5k.has(c)));return`<span class="w" data-k="${k}" data-r="${y}"><ruby>${k}<rt style="font-size:11px;${show?'':'visibility:hidden'}">${y}</rt></ruby></span>`});
+M.innerHTML=`<div class="car" style="margin-bottom:10px">${PASS.map((p,i)=>`<button class="tag" data-p="${i}" style="border:0;color:var(--tx);padding:8px 12px;white-space:nowrap;${pi==i?'background:var(--ac)':''}">${lang=='bn'?p.tb:p.t}</button>`).join('')}</div>
+<div class="card row sp" style="position:sticky;top:-16px;z-index:2"><button class="btn" style="width:auto;padding:10px 18px" id="pl">▶ ${tr('play')}</button><div class="row">${[.75,1,1.25].map(s=>`<button class="tag" data-s="${s}" style="border:0;color:var(--tx);${rate==s?'background:var(--ac)':''}">${s}x</button>`).join('')}</div></div>
+<div class="mut">Furigana: ${mode}</div><input type="range" min="0" max="2" value="${fm}" id="fs">
+<div class="card jp read">${html}</div><div class="card"><div>${P.e}</div><p class="mut" style="margin:8px 0 0">${P.b}</p></div>`;
+M.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pi=+b.dataset.p;reader()});
+M.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{rate=+b.dataset.s;reader()});
+$('#fs').oninput=e=>{fm=+e.target.value;reader()};$('#pl').onclick=()=>say(P.x.replace(/\{[^}]*\}/g,''));
+M.querySelectorAll('.w').forEach(el=>el.onclick=()=>{const k=el.dataset.k,y=el.dataset.r,v=VW.find(z=>z.w==k),x=KL.find(z=>z.k==k),mn=v?v.m:x?x.m:'';
+sheet(`<div class="jp" style="font-size:32px"><ruby>${k}<rt style="font-size:13px">${y}</rt></ruby></div><div style="font-size:18px;margin:8px 0 14px">${mn||'—'}</div><div class="row"><button class="btn" id="a1">▶ ${tr('play')}</button>${mn?'<button class="btn ghost" id="a2">+ SRS</button>':''}</div>`);
+$('#a1').onclick=()=>say(y);if(mn)$('#a2').onclick=()=>{const id=5000+k.charCodeAt(0);if(!CARDS.find(c=>c.id==id))CARDS.push({id,k,rd:y,m:mn,st:k.length*6,rad:'-',pa:'-',ex:[k,mn]});buzz();close()}})}
+
+const QA=[['あ','Kana chart','কানা চার্ট',()=>go('kana')],['✎','Kana quiz','কানা কুইজ',()=>{ks='h';kg=0;go('kana');$('#kq').onclick()}],['字','Kanji N5','কানজি N5',()=>{kv=0;go('kanji')}],['字','Kanji N4','কানজি N4',()=>{kv=2;go('kanji')}],['語','Vocab cards','শব্দ কার্ড',()=>{vf=1;vi=0;vfl=0;go('vocab')}],['文','Grammar N5','ব্যাকরণ N5',()=>{seg='gram';gl='N5';gn=null;go('learn')}],['文','Grammar N4','ব্যাকরণ N4',()=>{seg='gram';gl='N4';gn=null;go('learn')}],['🗣','Roleplay','রোলপ্লে',()=>{iseg='rp';go('immerse')}],['📖','Reading','পড়া',()=>{iseg='read';go('immerse')}],['📝','Mock exam','মক পরীক্ষা',()=>{iseg='ex';go('immerse')}],['♪','Pitch','পিচ',()=>{seg='pitch';go('learn')}],['✍','Strokes','স্ট্রোক',()=>{seg='stroke';go('learn')}]];
 document.querySelectorAll('nav button').forEach(b=>b.textContent=tr(b.dataset.t));
 go('home');
 </script></body></html>
