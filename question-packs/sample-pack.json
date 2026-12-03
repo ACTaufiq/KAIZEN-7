@@ -1,0 +1,11 @@
+{
+  "name": "My KAIZEN question pack",
+  "level": "N4",
+  "questions": [
+    { "section": "kanji", "q": "「会議」の読み方は？", "opts": ["かいぎ", "かいき", "えぎ", "あいぎ"], "a": 0, "exp": "会議 = かいぎ (meeting)" },
+    { "section": "grammar", "q": "雨が降る＿＿、試合は中止です。", "opts": ["場合は", "ために", "ながら", "ばかり"], "a": 0, "exp": "～場合は = in case of" },
+    { "section": "listening", "type": "point", "plays": 2,
+      "script": [["F", "会議は何時からですか。"], ["M", "十時からです。でも、今日は少し遅れて十時半になりました。"]],
+      "q": "会議は何時から始まりますか。", "opts": ["十時", "十時半", "十一時", "九時半"], "a": 1, "exp": "十時半 (changed from ten)" }
+  ]
+}
