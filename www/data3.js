@@ -31,6 +31,8 @@ const RP_RAW=`#Konbini checkout (コンビニ)
 転出届ですか、転入届ですか。|Moving out or moving in?|引っ越してきたので、転入届です。|Explains the reason.|転入。|Too short; give a full sentence.
 ここに住所とお名前を書いてください。|Write address and name here.|書き方がわかりません。教えていただけますか。|Polite request for help.|わからない。教えて。|Too casual.
 手続きは三十分ぐらいかかります。お待ちください。|It takes about 30 minutes. Please wait.|はい、待ちます。|Simple and polite.|長い。|Complaining is impolite here.
+本日、お急ぎですか。|Are you in a hurry today?|いいえ、大丈夫です。待ちます。|Polite.|はい、早くして。|Rude.
+手続きが終わりました。こちらが新しいカードです。|The procedure is done. Here is your new card.|ありがとうございました。助かりました。|Grateful.|やっと終わった。|Complains aloud.
 #Restaurant (レストラン)
 いらっしゃいませ。何名様ですか？|Welcome. How many people?|二人です。|Correct counter for people.|二つです。|二つ counts things; use 二人 for people.
 ご注文はお決まりですか？|Are you ready to order?|ラーメンを一つお願いします。|Order + counter + お願いします.|ラーメン、ちょうだい。|Too casual and demanding.
@@ -39,6 +41,8 @@ const RP_RAW=`#Konbini checkout (コンビニ)
 ご注文を繰り返します。ラーメンが一つですね。|Repeating: one ramen, right?|はい、お願いします。|Confirms.|いいえ、ない。|Wrong response.
 お待たせしました。ラーメンです。|Sorry to keep you waiting. Here is your ramen.|ありがとうございます。|Polite.|おそい。|Rude.
 お会計は別々ですか。|Separate bills?|いいえ、いっしょでお願いします。|Natural.|いいえ、いっしょだ。|Too blunt.
+デザートはいかがですか。|Would you like dessert?|いいえ、結構です。お会計をお願いします。|Polite refusal.|いらない。|Too blunt.
+お支払いは、カードでもよろしいですか。|Is card payment okay?|はい、カードで払います。|Natural.|カードだ。|Not a sentence.
 #Asking directions (道)
 どうしましたか。|What is the matter?|駅はどこですか。|Simple, polite question.|駅、どこ？|Too casual for a stranger.
 まっすぐ行って、右に曲がってください。|Go straight, then turn right.|ありがとうございます。遠いですか。|Polite thanks plus a follow-up.|遠いか。|Rude.
@@ -54,6 +58,8 @@ const RP_RAW=`#Konbini checkout (コンビニ)
 ご不明な点はございますか。|Any questions?|チェックアウトは何時ですか。|Good practical question.|何もない。|Not helpful.
 チェックアウトは十一時です。|Checkout is at 11.|わかりました。荷物を預けられますか。|Natural follow-up.|荷物を預ける。|Not a question.
 はい、お預かりします。こちらにお名前をお願いします。|Yes, we can hold it. Please write your name.|はい、書きます。|Simple.|名前はアリ。|Too casual.
+お部屋は禁煙でよろしいですか。|Is a non-smoking room okay?|はい、禁煙でお願いします。|Natural.|煙草を吸う。|Wrong.
+Wi-Fiのパスワードは、お部屋のカードに書いてあります。|The Wi-Fi password is written on the room card.|わかりました。ありがとうございます。|Polite.|ないです。|Wrong.
 #Self-introduction (自己紹介)
 はじめまして。お名前は？|Nice to meet you. Your name?|アリです。どうぞよろしくお願いします。|Standard self-introduction.|アリだ。よろしく。|Too casual at a first meeting.
 どちらから来ましたか。|Where are you from?|バングラデシュから来ました。|Correct from-phrase.|バングラデシュに来ました。|に means 'to'; use から for origin.
@@ -76,6 +82,8 @@ const RP_RAW=`#Konbini checkout (コンビニ)
 のどは痛いですか。|Does your throat hurt?|はい、少し痛いです。|Natural.|はい、痛いなる。|Ungrammatical.
 アレルギーはありますか。|Any allergies?|いいえ、ありません。|Natural.|いいえ、いません。|います is for living things.
 明日も来てください。|Please come again tomorrow.|はい、わかりました。|Polite.|いやです。|Rude.
+お薬は三日分お出しします。|I will give you three days of medicine.|はい、ありがとうございます。薬局はどこですか。|Practical.|三日だけですか。|Rude.
+熱が下がらなかったら、また来てください。|Come again if the fever does not go down.|はい、わかりました。ありがとうございました。|Polite closing.|もう来ない。|Rude.
 #Phone reservation (電話)
 はい、さくらレストランです。|Hello, this is Sakura Restaurant.|予約をお願いしたいのですが。|Polite way to start a request.|予約、したい。|Too blunt for a phone call.
 何名様で、何時ですか。|How many people, what time?|四人で、七時にお願いします。|Complete answer.|四つで、七時。|Use 四人 for people.
@@ -118,4 +126,86 @@ const RP_RAW=`#Konbini checkout (コンビニ)
 どんな財布ですか。|What kind of wallet?|黒くて、小さい財布です。|Describes it.|財布は財布です。|Not helpful.
 中に何が入っていますか。|What is inside?|現金とカードが入っています。|Specific.|入りません。|Wrong.
 お名前と連絡先をお願いします。|Name and contact information please.|アリです。電話番号は〇九〇…です。|Gives both.|アリ。|Incomplete.
-見つかったらすぐにお電話します。|We will call you as soon as it is found.|よろしくお願いします。|Polite.|はい、待つ。|Casual.`;
+見つかったらすぐにお電話します。|We will call you as soon as it is found.|よろしくお願いします。|Polite.|はい、待つ。|Casual.
+#Arubaito interview (アルバイト面接)
+今日はよろしくお願いします。まず、お名前と年齢を教えてください。|Please tell me your name and age first.|アリと申します。二十二歳です。|Clear and polite.|アリだ。二十二。|Too blunt.
+どうしてうちの店で働きたいと思いましたか。|Why do you want to work at our shop?|家から近くて、接客の仕事に興味があるからです。|Gives reasons.|お金がほしいからです。|Too direct.
+日本語は、どのぐらい話せますか。|How well can you speak Japanese?|日常会話はできます。でも、まだ敬語は勉強中です。|Honest and humble.|全然話せません。|Undermines you.
+一週間に何日ぐらい働けますか。|How many days a week can you work?|週に四日、働けます。|Clear answer.|毎日いつでも、休みません。|Unrealistic.
+何曜日と何時から入れますか。|Which days and hours can you work?|月曜日から木曜日の、午後五時から十時まで入れます。|Specific schedule.|いつでもいいです。|Vague.
+学校の試験の時は、休めますか。|Can you take time off during exams?|はい、試験の二週間前に、シフトを相談してもいいですか。|Proactive request.|試験は休みます。|Too blunt.
+経験はありますか。|Do you have experience?|はい、母国のレストランで一年間働きました。|States past experience.|いいえ、何もできません。|Too negative.
+時給は千百円です。それでよろしいですか。|The wage is 1,100 yen an hour. Is that okay?|はい、大丈夫です。よろしくお願いします。|Accepts politely.|安いですね。|Rude.
+いつから働けますか。|When can you start?|来週の月曜日から働けます。|Specific.|すぐにやる。|Casual and odd.
+何か質問はありますか。|Do you have any questions?|制服はありますか。それから、まかないは出ますか。|Practical questions.|ありません、早く帰る。|Rude.
+#Arubaito first day (初日)
+はじめまして。今日から働く、アリさんですね。|Nice to meet you. You are Ali, starting today?|はい、アリです。今日からお世話になります。よろしくお願いします。|Standard first-day greeting.|はい、アリ。|Too short.
+まず、制服に着替えてください。更衣室はあちらです。|First change into the uniform. The changing room is over there.|はい、わかりました。ありがとうございます。|Polite.|制服、どこ？|Too casual.
+手を洗って、エプロンをつけてください。|Wash your hands and put on the apron.|はい、すぐにやります。|Shows willingness.|はい、やる。|Too casual.
+レジの使い方を説明します。覚えられそうですか。|I will explain the register. Can you learn it?|はい、メモを取ってもいいですか。|Shows diligence.|むずかしそうです、無理です。|Gives up.
+お客様には、笑顔で「いらっしゃいませ」と言ってください。|Greet customers with a smile.|はい、気をつけます。|Polite promise.|はい、笑う。|Casual.
+わからないことがあったら、すぐに聞いてください。|Ask right away if you do not understand.|はい、ありがとうございます。その時は聞きます。|Polite.|聞きません。|Wrong attitude.
+十分休憩してください。休憩室で飲み物を飲んでもいいですよ。|Take a 10-minute break. You may drink in the break room.|ありがとうございます。いただきます。|Polite thanks.|飲むよ。|Too casual.
+今日は初日ですから、そろそろ帰ってもいいですよ。|Since it is your first day, you may go home now.|ありがとうございます。お先に失礼します。|Standard leaving phrase.|さようなら。|Not workplace style.
+#Arubaito sick day and shifts (休み・シフト)
+はい、コンビニさくらです。|Hello, Sakura Convenience Store.|アリです。お疲れさまです。店長はいらっしゃいますか。|Polite workplace phone opening.|アリ。店長いる？|Too casual.
+店長です。どうしましたか。|This is the manager. What is it?|すみません、熱があって、今日は休ませていただきたいんですが。|Polite request.|熱があるから、休む。|Too blunt.
+それは大変ですね。病院へ行きましたか。|That is tough. Did you go to the hospital?|はい、今から行きます。|Natural.|行かない。|Unresponsive.
+今日のシフトは、誰か代わりの人を探しましょうか。|Shall I look for a replacement for today?|ご迷惑をおかけして、申し訳ありません。よろしくお願いします。|Apologetic and polite.|はい、探して。|Order-like.
+明日は出られそうですか。|Can you work tomorrow?|はい、治ったら出られます。明日の朝、またご連絡します。|Commits and promises contact.|わかりません。|Unhelpful.
+わかりました。お大事にしてください。|Understood. Please take care.|ありがとうございます。失礼いたします。|Polite closing.|はい、じゃあ。|Too casual.
+アリさん、来週の水曜日のシフト、変えられますか。|Can you swap next Wednesday's shift?|その日は学校の試験があるので、難しいです。すみません。|Declines with a reason.|いやです。|Rude.
+じゃあ、木曜日はどうですか。|How about Thursday?|木曜日なら大丈夫です。|Accepts.|木曜日だ。|Not a real answer.
+#Opening a bank account (銀行)
+いらっしゃいませ。本日はどのようなご用件でしょうか。|How may I help you today?|口座を開きたいんですが。|Polite request.|口座、作る。|Too blunt.
+在留カードとパスポートはお持ちですか。|Do you have your residence card and passport?|はい、持っています。こちらです。|Hands them over politely.|はい、ある。|Casual.
+こちらの用紙に、お名前とご住所をご記入ください。|Please fill in your name and address.|はい。漢字が書けないので、カタカナでもいいですか。|Practical question.|書けない。|Too short.
+印鑑はお持ちですか。|Do you have a seal?|いいえ、持っていません。サインでもいいですか。|Asks for an alternative.|いいえ、ない。|Casual.
+キャッシュカードは、一週間ぐらいで届きます。|The cash card arrives in about a week.|わかりました。暗証番号は、どうすればいいですか。|Good follow-up.|カードは今ほしい。|Not possible.
+暗証番号は、四桁の数字です。誕生日以外にしてください。|The PIN is 4 digits. Avoid your birthday.|はい、わかりました。|Polite.|なんでもいい。|Careless.
+通帳もお作りしますか。|Would you like a passbook too?|いいえ、アプリがあるので、結構です。|Polite refusal.|いらない。|Too blunt.
+以上で手続きは終わりです。|That completes the procedure.|ありがとうございました。|Polite closing.|終わり？|Rude.
+#Mobile phone contract (携帯電話)
+いらっしゃいませ。新しいご契約ですか、機種変更ですか。|New contract or changing models?|新しい契約です。|Clear.|新しいほう。|Vague.
+月々の料金は、いくらぐらいがいいですか。|About how much per month?|できれば、三千円以内がいいです。|Gives a budget.|安いのをください。|Vague.
+データは、どのぐらい使いますか。|How much data do you use?|動画はあまり見ないので、少なくていいです。|Explains usage.|わかりません。|Unhelpful.
+こちらのプランはいかがですか。月々二千九百八十円です。|How about this plan? It is 2,980 yen a month.|それでお願いします。|Decisive.|それ、いい？|Unclear.
+二年契約になりますが、よろしいですか。|It is a 2-year contract. Is that okay?|途中でやめる場合は、お金がかかりますか。|Sensible question.|はい、やめません。|Hasty.
+解約金が、一万円かかります。|The cancellation fee is 10,000 yen.|わかりました。それでも大丈夫です。|Accepts knowingly.|高い。|Only a complaint.
+こちらにサインをお願いします。|Please sign here.|はい。ここですね。|Confirms.|サイン、書く。|Unnatural.
+本日から、ご利用いただけます。|You can use it from today.|ありがとうございます。|Polite.|はい、使う。|Casual.
+#Looking for an apartment (不動産)
+どのようなお部屋をお探しですか。|What kind of room are you looking for?|駅から近くて、家賃が六万円ぐらいの部屋をお願いします。|Specific.|安い部屋。|Vague.
+こちらは、駅から徒歩八分です。|This is an 8-minute walk from the station.|いいですね。日当たりはどうですか。|Asks about sunlight.|遠い。|Impolite.
+南向きで、とても明るいです。|South-facing and very bright.|ベランダはありますか。|Good question.|ベランダ、ある。|Unnatural.
+はい、あります。洗濯機も置けます。|Yes, and a washing machine fits too.|それはいいですね。ほかに、いくらかかりますか。|Asks about other costs.|それだけです。|Not an answer.
+敷金と礼金が、それぞれ一か月分です。|Deposit and key money are each one month.|礼金は、なしにできませんか。|Polite negotiation.|礼金はいらない。|Too blunt.
+保証人はいらっしゃいますか。|Do you have a guarantor?|いません。保証会社は使えますか。|Offers an alternative.|いません、だめですか。|Weak.
+はい、使えます。|Yes, you can.|それでは、この部屋に決めます。|Makes a decision.|それ、買う。|Wrong verb.
+では、来週、契約をしましょう。|Then let us sign the contract next week.|はい、必要な書類を教えていただけますか。|Polite request.|はい、書類ない。|Unclear.
+#Post office and delivery (郵便局)
+いらっしゃいませ。|Welcome.|この荷物をバングラデシュに送りたいんですが。|Clear request.|バングラデシュ、送る。|Too blunt.
+航空便ですか、船便ですか。|Air mail or sea mail?|航空便だと、何日ぐらいかかりますか。|Asks about time.|航空便だ。|Not a question.
+一週間ぐらいです。|About a week.|船便は、いくらですか。|Compares prices.|それはおそい。|Complaint.
+船便は、二か月ぐらいかかります。|Sea mail takes about two months.|じゃあ、航空便でお願いします。|Decides.|航空便にやる。|Wrong verb.
+中身は何ですか。|What is inside?|服と本です。|Simple and clear.|なんでもない。|Unhelpful at customs.
+こちらに、住所と中身を書いてください。|Write the address and contents here.|はい。英語でもいいですか。|Practical.|書けない。|Too short.
+料金は五千二百円です。|The fee is 5,200 yen.|カードで払えますか。|Natural.|カードをやる。|Wrong verb.
+荷物をお届けしましたが、ご不在でした。|We tried to deliver, but no one was home.|すみません、今晩、もう一度届けていただけますか。|Polite redelivery request.|もう一度来い。|Rude.
+#Haircut (美容院)
+いらっしゃいませ。ご予約はありますか。|Do you have a reservation?|はい、二時に予約したアリです。|Specific.|ない。|Casual.
+今日はどうされますか。|What would you like today?|短くしてください。|Clear.|切って。|Too blunt.
+どのぐらい切りますか。|How much shall I cut?|耳が見えるぐらいにお願いします。|Descriptive.|ちょっと。|Vague.
+横は短くしますか。|Shall I make the sides short?|はい、横は短くして、上は少し残してください。|Specific.|はい、全部。|Risky.
+シャンプーしますね。お湯の温度は大丈夫ですか。|Shampoo time. Is the water temperature okay?|はい、ちょうどいいです。|Natural.|熱い、変える。|Rude.
+いかがですか。|How does it look?|ありがとうございます。とても好きになりました。|Polite.|まあまあ。|Impolite.
+お会計は三千五百円です。|That is 3,500 yen.|現金で払います。ありがとうございました。|Polite.|はい、これ。|Too short.
+#Talking with your boss (職場)
+田中さん、昨日の仕事は終わりましたか。|Did you finish yesterday's work?|はい、終わりました。メールで資料を送りました。|Reports the result.|まだです、やってない。|Not constructive.
+ありがとう。ところで、この数字が違っているようですが。|Thanks. By the way, this number seems wrong.|申し訳ありません。すぐに確認します。|Apologizes and acts.|私は悪くないです。|Defensive.
+確認したら、報告してください。|Report after you check.|はい、三十分以内にご報告します。|Gives a deadline.|あとでやります。|Vague.
+来週の会議で、発表をお願いできますか。|Can you give the presentation at next week's meeting?|はい、頑張ります。資料の準備は、いつまでに必要ですか。|Willing and practical.|できません。|Flat refusal.
+金曜日までにお願いします。|By Friday, please.|承知しました。金曜日の朝までに送ります。|Formal acknowledgment.|わかった。|Too casual.
+何か困っていることはありませんか。|Any problems?|日本語の専門用語が、少しむずかしいです。教えていただけますか。|Honest and polite.|何もありません、全部むずかしい。|Confusing.
+では、あとで説明しましょう。|Then I will explain later.|ありがとうございます。助かります。|Grateful.|はい、お願い。|Too casual.
+今日はもう帰っていいですよ。|You may go home now.|お先に失礼します。お疲れさまでした。|Standard leaving phrase.|帰る。|Too blunt.`;
